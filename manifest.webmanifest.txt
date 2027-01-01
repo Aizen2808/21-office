@@ -1,0 +1,18 @@
+{
+  "name": "21 Office",
+  "short_name": "21 Office",
+  "description": "Personal study office with session timer, daily tasks, carry-over, and progress tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2f9",
+  "theme_color": "#5b5fe6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
