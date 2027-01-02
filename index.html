@@ -1,0 +1,2629 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5b5fe6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="21 Office" />
+  <title>21 Office</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sacramento&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at 12% 18%, rgba(196, 181, 253, 0.42) 0%, transparent 45%),
+                     radial-gradient(circle at 86% 14%, rgba(147, 197, 253, 0.42) 0%, transparent 44%),
+                     radial-gradient(circle at 78% 84%, rgba(253, 213, 177, 0.35) 0%, transparent 46%),
+                     radial-gradient(circle at 20% 82%, rgba(167, 243, 208, 0.32) 0%, transparent 45%),
+                     linear-gradient(135deg, #f5f7fc 0%, #eef2f9 50%, #f7f4fb 100%);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-shadow: 0 12px 40px rgba(31, 41, 68, 0.08), 0 2px 10px rgba(31, 41, 68, 0.04);
+      --text-primary: #1a2030;
+      --text-secondary: #586278;
+      --text-muted: #8490a7;
+      --divider: rgba(26, 32, 48, 0.08);
+      --accent: #5b5fe6;
+      --accent-hover: #4a4ed4;
+      --accent-soft: rgba(91, 95, 230, 0.12);
+      --maths-color: #4f6ef7;
+      --maths-soft: rgba(79, 110, 247, 0.12);
+      --english-color: #0d9488;
+      --english-soft: rgba(13, 148, 136, 0.12);
+      --gk-color: #9333ea;
+      --gk-soft: rgba(147, 51, 234, 0.11);
+      --practice-color: #d97706;
+      --practice-soft: rgba(217, 119, 6, 0.12);
+      --pending-bg: rgba(255, 248, 235, 0.66);
+      --pending-border: rgba(245, 158, 11, 0.28);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.11);
+      --hover-row: rgba(91, 95, 230, 0.04);
+      --input-bg: rgba(255, 255, 255, 0.8);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient: radial-gradient(circle at 14% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
+                     radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
+                     radial-gradient(circle at 78% 82%, rgba(168, 85, 247, 0.15) 0%, transparent 46%),
+                     radial-gradient(circle at 18% 84%, rgba(20, 184, 166, 0.12) 0%, transparent 44%),
+                     linear-gradient(135deg, #0b101b 0%, #111827 52%, #151426 100%);
+      --glass-bg: rgba(21, 28, 44, 0.66);
+      --glass-bg-strong: rgba(26, 34, 53, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --glass-shadow: 0 16px 44px rgba(0, 0, 0, 0.36), 0 2px 12px rgba(0, 0, 0, 0.2);
+      --text-primary: #eef2f9;
+      --text-secondary: #a2aec4;
+      --text-muted: #707c94;
+      --divider: rgba(255, 255, 255, 0.08);
+      --accent: #818cf8;
+      --accent-hover: #6c78f6;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --maths-color: #7c97ff;
+      --maths-soft: rgba(124, 151, 255, 0.16);
+      --english-color: #2dd4bf;
+      --english-soft: rgba(45, 212, 191, 0.15);
+      --gk-color: #c084fc;
+      --gk-soft: rgba(192, 132, 252, 0.16);
+      --practice-color: #fbbf24;
+      --practice-soft: rgba(251, 191, 36, 0.15);
+      --pending-bg: rgba(45, 35, 20, 0.45);
+      --pending-border: rgba(251, 191, 36, 0.24);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --hover-row: rgba(255, 255, 255, 0.035);
+      --input-bg: rgba(15, 21, 35, 0.85);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: color 0.25s ease, background 0.35s ease;
+    }
+
+    .sacramento {
+      font-family: 'Sacramento', cursive;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    button {
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.78rem 1.85rem;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(91, 95, 230, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(91, 95, 230, 0.34);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 0.85rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+    }
+
+    .btn-danger-soft:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-logout {
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-logout:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      backdrop-filter: blur(12px);
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      background: var(--glass-bg-strong);
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Greeting Screen */
+    .greeting-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .greeting-topbar {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      z-index: 20;
+    }
+
+    .greeting-card {
+      max-width: 520px;
+      width: 100%;
+      padding: 3rem 2rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .office-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hello-wrap {
+      width: 100%;
+      max-width: 360px;
+      margin: 0.25rem 0 -0.25rem;
+    }
+
+    .hello-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .hello-text {
+      font-family: 'Sacramento', cursive;
+      font-size: 132px;
+      fill: var(--text-primary);
+      fill-opacity: 0;
+      stroke: var(--text-primary);
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 1600;
+    }
+
+    .hello-svg.animate-draw .hello-text {
+      animation:
+        drawHello 2.5s cubic-bezier(0.37, 0, 0.23, 1) forwards,
+        fillHello 0.9s ease 1.75s forwards;
+    }
+
+    @keyframes drawHello {
+      0% { stroke-dashoffset: 1600; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fillHello {
+      0% { fill-opacity: 0; stroke-opacity: 1; }
+      100% { fill-opacity: 1; stroke-opacity: 0.15; }
+    }
+
+    .greeting-date {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .greeting-subnote {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .greeting-actions {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .greeting-login-btn {
+      padding: 0.9rem 2.6rem;
+      font-size: 1rem;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.35rem 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.4rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .study-date-pill {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      padding: 0.4rem 0.55rem 0.4rem 0.95rem;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: pulseDot 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .timer-readout {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .timer-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      border-left: 1px solid var(--divider);
+      padding-left: 0.6rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-reset-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .timer-reset-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .cloud-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cloud-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .cloud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .cloud-dot.synced { background: var(--success); }
+    .cloud-dot.syncing { background: var(--practice-color); }
+    .cloud-dot.error { background: var(--danger); }
+
+    /* Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .left-col, .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.35rem;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .section-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--glass-bg-strong);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .pending-card {
+      background: var(--pending-bg);
+      border-color: var(--pending-border);
+    }
+
+    .pending-badge {
+      background: var(--practice-soft);
+      color: var(--practice-color);
+      border-color: transparent;
+    }
+
+    /* Task List */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.82rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.25s ease;
+      user-select: none;
+      min-height: 52px;
+    }
+
+    .task-item:hover {
+      transform: translateY(-1px);
+      background: var(--hover-row);
+    }
+
+    .task-item.completed {
+      opacity: 0.68;
+    }
+
+    .task-item.completed .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-checkbox {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .task-checkbox input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .checkmark {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      background: transparent;
+    }
+
+    .task-checkbox input:checked + .checkmark {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .checkmark svg {
+      width: 13px;
+      height: 13px;
+      stroke: #fff;
+      stroke-width: 2.6;
+      fill: none;
+      stroke-dasharray: 20;
+      stroke-dashoffset: 20;
+      transition: stroke-dashoffset 0.22s ease 0.05s;
+    }
+
+    .task-checkbox input:checked + .checkmark svg {
+      stroke-dashoffset: 0;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .task-top {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .subject-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.16rem 0.52rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .tag-maths { background: var(--maths-soft); color: var(--maths-color); }
+    .tag-english { background: var(--english-soft); color: var(--english-color); }
+    .tag-gk { background: var(--gk-soft); color: var(--gk-color); }
+    .tag-practice { background: var(--practice-soft); color: var(--practice-color); }
+
+    .date-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--practice-color);
+      background: var(--practice-soft);
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .task-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .task-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Progress Bars */
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .progress-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.86rem;
+    }
+
+    .progress-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .progress-stats {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--divider);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fill-overall { background: linear-gradient(90deg, var(--accent), #8b5cf6); }
+    .fill-maths { background: var(--maths-color); }
+    .fill-english { background: var(--english-color); }
+    .fill-gk { background: var(--gk-color); }
+
+    /* Backup & Sync */
+    .backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .backup-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Daily Record Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 -0.25rem;
+      padding: 0 0.25rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.86rem;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    td {
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+      color: var(--text-primary);
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--hover-row); }
+
+    .cell-nowrap {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .count-pill.all-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .extra-pill {
+      display: inline-block;
+      margin-left: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--practice-color);
+      background: var(--practice-soft);
+      padding: 0.14rem 0.48rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .completed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .completed-chip {
+      font-size: 0.74rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 8px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .completed-chip strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .completed-chip .chip-origin {
+      color: var(--practice-color);
+      font-weight: 600;
+      margin-left: 0.2rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 24, 0.5);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      max-width: 470px;
+      width: 100%;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.3rem;
+      line-height: 1.05;
+    }
+
+    .modal-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-info-box {
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-input {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      outline: none;
+      width: 100%;
+    }
+
+    .form-input:focus { border-color: var(--accent); }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .preset-btn {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .preset-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .form-error {
+      font-size: 0.8rem;
+      color: var(--danger);
+      font-weight: 500;
+      min-height: 1.1em;
+      word-break: break-word;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(18px);
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-undo {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .glass-card { padding: 1.15rem; border-radius: 20px; }
+      .greeting-card { padding: 2.3rem 1.35rem 2.1rem; }
+      .header-bar { padding: 0.95rem 1.1rem; }
+      .brand-title { font-size: 2.2rem; }
+      .timer-pill { width: 100%; justify-content: space-between; }
+      .header-controls { width: 100%; justify-content: space-between; }
+      .hello-text { font-size: 118px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GREETING SCREEN (Logged Out) -->
+  <section id="greeting-screen" class="greeting-screen">
+    <div class="greeting-topbar">
+      <button id="install-btn-greeting" class="btn-secondary hidden">Install App</button>
+      <button id="cloud-btn-greeting" class="cloud-pill" title="Cloud Sync (Supabase)">
+        <span class="cloud-dot"></span>
+        <span class="cloud-label">Local</span>
+      </button>
+      <button id="theme-toggle-greeting" class="icon-btn" title="Toggle light/dark mode" aria-label="Toggle theme">
+        <span class="theme-icon"></span>
+      </button>
+    </div>
+
+    <div class="glass-card greeting-card">
+      <span class="office-kicker">21 Office</span>
+
+      <div class="hello-wrap" aria-label="hello">
+        <svg id="hello-svg" class="hello-svg" viewBox="0 0 420 155" role="img" aria-label="hello">
+          <text x="50%" y="112" text-anchor="middle" class="hello-text">hello</text>
+        </svg>
+      </div>
+
+      <div id="greeting-date" class="greeting-date"></div>
+      <div id="greeting-subnote" class="greeting-subnote hidden"></div>
+
+      <div class="greeting-actions">
+        <button id="login-btn" class="btn-primary greeting-login-btn">Log in</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY DASHBOARD (Logged In) -->
+  <main id="dashboard" class="dashboard hidden">
+    <header class="glass-card header-bar">
+      <div class="brand-block">
+        <h1 class="brand-title">21 Office</h1>
+        <span id="dash-study-date" class="study-date-pill"></span>
+      </div>
+
+      <div class="header-controls">
+        <div class="timer-pill" title="Current session and today's total">
+          <span class="live-dot"></span>
+          <span id="timer-today" class="timer-readout">00:00:00</span>
+          <span id="timer-session" class="timer-sub">Session 00:00:00</span>
+          <button id="reset-today-timer-btn" class="timer-reset-btn" title="Reset today's timer" aria-label="Reset today's timer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+        </div>
+
+        <button id="install-btn-dash" class="btn-secondary hidden">Install</button>
+
+        <button id="cloud-btn-dash" class="cloud-pill" title="Cloud Sync (Supabase)">
+          <span class="cloud-dot"></span>
+          <span class="cloud-label">Local</span>
+        </button>
+
+        <button id="theme-toggle-dash" class="icon-btn" title="Toggle light/dark mode" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+
+        <button id="logout-btn" class="btn-logout">Log out</button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <div class="left-col">
+        <section id="pending-card" class="glass-card pending-card hidden">
+          <div class="section-header">
+            <h2 class="section-heading">Pending</h2>
+            <span id="pending-count" class="section-meta pending-badge">0 pending</span>
+          </div>
+          <div id="pending-list" class="task-list"></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-header">
+            <h2 class="section-heading">Today's Tasks</h2>
+            <span id="today-count" class="section-meta">0 / 5</span>
+          </div>
+          <div id="today-list" class="task-list"></div>
+        </section>
+      </div>
+
+      <div class="right-col">
+        <section class="glass-card">
+          <div class="section-header">
+            <h2 class="section-heading">Progress</h2>
+            <span id="overall-summary-badge" class="section-meta">0%</span>
+          </div>
+
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-label-row">
+                <span class="progress-name">Overall</span>
+                <span id="prog-overall-text" class="progress-stats">0 / 355 (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div id="prog-overall-bar" class="progress-fill fill-overall"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label-row">
+                <span class="progress-name">Maths</span>
+                <span id="prog-maths-text" class="progress-stats">0 / 71 (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div id="prog-maths-bar" class="progress-fill fill-maths"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label-row">
+                <span class="progress-name">English</span>
+                <span id="prog-english-text" class="progress-stats">0 / 71 (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div id="prog-english-bar" class="progress-fill fill-english"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label-row">
+                <span class="progress-name">GK</span>
+                <span id="prog-gk-text" class="progress-stats">0 / 213 (0%)</span>
+              </div>
+              <div class="progress-track">
+                <div id="prog-gk-bar" class="progress-fill fill-gk"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-header">
+            <h2 class="section-heading">Backup &amp; Sync</h2>
+          </div>
+          <div class="backup-actions">
+            <button id="open-cloud-btn" class="btn-secondary">Supabase Cloud Sync</button>
+            <button id="sync-now-btn" class="btn-secondary hidden">Sync now</button>
+            <button id="export-btn" class="btn-secondary">Export JSON</button>
+            <button id="import-btn" class="btn-secondary">Import JSON</button>
+            <input id="import-file" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+          <p id="backup-note" class="backup-note">
+            Saved locally in your browser. Connect Supabase to sync across laptop &amp; phone forever.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <section class="glass-card">
+      <div class="section-header">
+        <h2 class="section-heading">Daily Record</h2>
+        <span id="record-days-count" class="section-meta">0 days</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>First Login</th>
+              <th>Last Logout</th>
+              <th>Total Time</th>
+              <th>Tasks</th>
+              <th>Completed</th>
+            </tr>
+          </thead>
+          <tbody id="record-tbody"></tbody>
+        </table>
+      </div>
+      <div id="record-empty" class="empty-state hidden">
+        Your study sessions and completed tasks will appear here.
+      </div>
+    </section>
+  </main>
+
+  <!-- FORGOT LOGOUT MODAL -->
+  <div id="forgot-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+    <div class="glass-card modal-card">
+      <h2 id="forgot-title" class="modal-title">Forgot to log out?</h2>
+      <p class="modal-desc">
+        You still have an open study session from an earlier study day. Enter the time you actually finished studying.
+      </p>
+      <div id="forgot-session-info" class="modal-info-box"></div>
+
+      <div class="form-group">
+        <label for="forgot-logout-input">Correct logout date &amp; time</label>
+        <input id="forgot-logout-input" type="datetime-local" class="form-input" />
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-preset="1h">+1 hour</button>
+        <button type="button" class="preset-btn" data-preset="2h">+2 hours</button>
+        <button type="button" class="preset-btn" data-preset="3h">+3 hours</button>
+        <button type="button" class="preset-btn" data-preset="eod">3:59 AM (end of study day)</button>
+      </div>
+
+      <div id="forgot-error" class="form-error"></div>
+
+      <div class="modal-actions">
+        <button id="forgot-save-btn" class="btn-primary">Save logout time</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPABASE CLOUD SYNC MODAL -->
+  <div id="cloud-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloud-title">
+    <div class="glass-card modal-card">
+      <h2 id="cloud-title" class="modal-title">Supabase Sync</h2>
+      <p class="modal-desc">
+        Paste your Supabase Project URL (e.g. <strong>https://xyz.supabase.co</strong>), Publishable/Anon key, and your own secret passphrase.
+      </p>
+
+      <div class="form-group">
+        <label for="cloud-url">Supabase Project URL (Data API)</label>
+        <input id="cloud-url" type="url" class="form-input" placeholder="https://yourproject.supabase.co" />
+      </div>
+
+      <div class="form-group">
+        <label for="cloud-key">Publishable Key or Legacy Anon Key</label>
+        <input id="cloud-key" type="password" class="form-input" placeholder="sb_publishable_... or eyJhbGciOi..." />
+      </div>
+
+      <div class="form-group">
+        <label for="cloud-sync-key">Your Private Sync Passphrase (min 6 chars)</label>
+        <input id="cloud-sync-key" type="password" class="form-input" placeholder="Use the same passphrase on laptop & phone" />
+      </div>
+
+      <div id="cloud-error" class="form-error"></div>
+
+      <div id="cloud-conflict-box" class="modal-info-box hidden">
+        <strong>Existing cloud backup found!</strong> Choose how to initialize this device:
+        <div class="modal-actions" style="justify-content: flex-start; margin-top: 0.65rem;">
+          <button id="cloud-use-remote" class="btn-primary" style="padding: 0.55rem 1.1rem; font-size: 0.84rem;">Download Cloud Data</button>
+          <button id="cloud-use-local" class="btn-secondary">Overwrite with Local</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cloud-disconnect-btn" class="btn-danger-soft hidden">Disconnect</button>
+        <button id="cloud-cancel-btn" class="btn-secondary">Close</button>
+        <button id="cloud-save-btn" class="btn-primary">Connect &amp; Sync</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button id="toast-undo" class="toast-undo hidden">Undo</button>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* Optional: bake your Supabase URL & Key here so you only enter your passphrase */
+      const DEFAULT_CLOUD_URL = '';
+      const DEFAULT_CLOUD_ANON_KEY = '';
+
+      /* =====================================================================
+         1. TASK DATA (Exact schedule from 2027-01-02 to 2027-03-13)
+      ===================================================================== */
+      const RAW_TASK_DATA = `
+2027-01-02 | Number System 1/4 | Basics of Grammar 1/3 | Polity: Making of Constitution 1/2 ; Polity: Making of Constitution 2/2 ; Polity: Constituent Assembly
+2027-01-03 | Number System 2/4 | Basics of Grammar 2/3 | Geography: Universe ; Geography: Solar System 1/2 ; Geography: Solar System 2/2
+2027-01-04 | Number System 3/4 | Basics of Grammar 3/3 | History: Stone Age 1/2 ; History: Stone Age 2/2 ; History: Harappan Culture 1/2
+2027-01-05 | Number System 4/4 | Parts of Speech | Economics: Basics of Economy ; Economics: Sectors ; Economics: Five Year Plans 1/3
+2027-01-06 | LCM and HCF | Nouns 1/2 | Physics: Units and Measurement 1/2 ; Physics: Units and Measurement 2/2 ; Physics: Newton's Laws 1/2
+2027-01-07 | Percentage 1/3 | Nouns 2/2 | Chemistry: Matter and its States 1/3 ; Chemistry: Matter and its States 2/3 ; Chemistry: Matter and its States 3/3
+2027-01-08 | Percentage 2/3 | Pronouns 1/2 | Biology: Cell 1/4 ; Biology: Cell 2/4 ; Biology: Cell 3/4
+2027-01-09 | Percentage 3/3 | Pronouns 2/2 | Polity: Schedules and Borrowed Features 1/2 ; Polity: Schedules and Borrowed Features 2/2 ; Polity: Salient Features
+2027-01-10 | Profit and Loss 1/2 | Subject Verb Agreement 1/2 | Geography: Latitude Longitude ; Geography: Interior of Earth ; Geography: Plate Tectonics
+2027-01-11 | Profit and Loss 2/2 | Subject Verb Agreement 2/2 | History: Harappan Culture 2/2 ; History: Aryan and Rigvedic Age ; History: Later Vedic
+2027-01-12 | Simple Interest 1/2 | Tense 1/3 | Economics: Five Year Plans 2/3 ; Economics: Five Year Plans 3/3 ; Economics: Money
+2027-01-13 | Simple Interest 2/2 | Tense 2/3 | Physics: Newton's Laws 2/2 ; Physics: Average Velocity and Speed 1/2 ; Physics: Average Velocity and Speed 2/2
+2027-01-14 | Compound Interest 1/3 | Tense 3/3 | Chemistry: Atomic Structure 1/3 ; Chemistry: Atomic Structure 2/3 ; Chemistry: Atomic Structure 3/3
+2027-01-15 | Compound Interest 2/3 | Adjectives and Adverbs 1/2 | Biology: Cell 4/4 ; Biology: Tissues 1/4 ; Biology: Tissues 2/4
+2027-01-16 | Compound Interest 3/3 | Adjectives and Adverbs 2/2 | Polity: Preamble 1/2 ; Polity: Preamble 2/2 ; Polity: Union and Territory
+2027-01-17 | Installments | Articles 1/2 | Geography: Geomorphic Process 1/2 ; Geography: Geomorphic Process 2/2 ; Geography: Earthquake Volcano
+2027-01-18 | Ratio and Proportion 1/2 | Articles 2/2 | History: Mahajanapadas ; History: Religious Movements 1/2 ; History: Religious Movements 2/2
+2027-01-19 | Ratio and Proportion 2/2 | Prepositions 1/3 | Economics: Money Supply ; Economics: Money and Banking ; Economics: Inflation 1/3
+2027-01-20 | Partnership | Prepositions 2/3 | Physics: Relative Velocity 1/2 ; Physics: Relative Velocity 2/2 ; Physics: Kinematics 1/2
+2027-01-21 | Age Problems | Prepositions 3/3 | Chemistry: Valency ; Chemistry: Chemical Reactions 1/3 ; Chemistry: Chemical Reactions 2/3
+2027-01-22 | Mixture and Alligation 1/2 | Conjunctions | Biology: Tissues 3/4 ; Biology: Tissues 4/4 ; Biology: Life Processes 1/4
+2027-01-23 | Mixture and Alligation 2/2 | Modals 1/2 | Polity: Citizenship ; Polity: Fundamental Rights 1/2 ; Polity: Fundamental Rights 2/2
+2027-01-24 | Average 1/2 | Modals 2/2 | Geography: Atmosphere ; Geography: Temperature ; Geography: Pressure Belt
+2027-01-25 | Average 2/2 | Conditionals | History: Mauryan State 1/2 ; History: Mauryan State 2/2 ; History: Post Mauryan
+2027-01-26 | Time and Work 1/3 | Voice | Economics: Inflation 2/3 ; Economics: Inflation 3/3 ; Economics: Monetary Policy 1/2
+2027-01-27 | Time and Work 2/3 | Narration | Physics: Kinematics 2/2 ; Physics: Work Power Energy 1/2 ; Physics: Work Power Energy 2/2
+2027-01-28 | Time and Work 3/3 | Phrasal Verbs | Chemistry: Chemical Reactions 3/3 ; Chemistry: Periodic Table 1/4 ; Chemistry: Periodic Table 2/4
+2027-01-29 | Pipe and Cistern | Co-relation of Sentences | Biology: Life Processes 2/4 ; Biology: Life Processes 3/4 ; Biology: Life Processes 4/4
+2027-01-30 | Speed Distance Time 1/2 | Synonyms | Polity: Writs and Fundamental Duties 1/2 ; Polity: Writs and Fundamental Duties 2/2 ; Polity: DPSP
+2027-01-31 | Speed Distance Time 2/2 | Antonyms | Geography: Winds ; Geography: Humidity and Precipitation ; Geography: Cyclone
+2027-02-01 | Problems on Trains 1/2 | One Word Substitution | History: Sangam Age ; History: Gupta Empire 1/2 ; History: Gupta Empire 2/2
+2027-02-02 | Problems on Trains 2/2 | Foreign Words | Economics: Monetary Policy 2/2 ; Economics: Fiscal Policy ; Economics: Budget
+2027-02-03 | Logarithms | Words Often Confused | Physics: Gravitation 1/2 ; Physics: Gravitation 2/2 ; Physics: Rotational Motion
+2027-02-04 | Set Theory 1/2 | PQRS and Idioms | Chemistry: Periodic Table 3/4 ; Chemistry: Periodic Table 4/4 ; Chemistry: Metals and Non-metals 1/2
+2027-02-05 | Set Theory 2/2 | Fillers and Replacement | Biology: Control and Coordination 1/2 ; Biology: Control and Coordination 2/2 ; Biology: Reproduction 1/2
+2027-02-06 | Algebra 1/5 | Same Word Used Differently | Polity: Parliament 1/2 ; Polity: Parliament 2/2 ; Polity: Parliamentary Process
+2027-02-07 | Algebra 2/5 | Match the Following | Geography: Climatic Regions 1/2 ; Geography: Climatic Regions 2/2 ; Geography: Ocean Water Movement 1/2
+2027-02-08 | Algebra 3/5 | Cloze Test | History: Harsha ; History: Developments in Philosophy ; History: Chola Empire
+2027-02-09 | Algebra 4/5 | Parajumble | Economics: National Income 1/2 ; Economics: National Income 2/2 ; Economics: Poverty
+2027-02-10 | Algebra 5/5 | Parajumble First and Last Given | Physics: Sound and Wave 1/3 ; Physics: Sound and Wave 2/3 ; Physics: Sound and Wave 3/3
+2027-02-11 | Geometry 1/7 | Reading Comprehension | Chemistry: Metals and Non-metals 2/2 ; Chemistry: Non-metal Compounds ; Chemistry: Chemical Bonding 1/2
+2027-02-12 | Geometry 2/7 | Mock Test | Biology: Reproduction 2/2 ; Biology: Diversity 1/3 ; Biology: Diversity 2/3
+2027-02-13 | Geometry 3/7 | Practice | Polity: State Legislature ; Polity: President ; Polity: Vice President and Governor
+2027-02-14 | Geometry 4/7 | Practice | Geography: Ocean Water Movement 2/2 ; Geography: Physiography of India 1/2 ; Geography: Physiography of India 2/2
+2027-02-15 | Geometry 5/7 | Practice | History: Age of Conflicts ; History: Delhi Sultanate I ; History: Life under Delhi Sultanate
+2027-02-16 | Geometry 6/7 | Practice | Economics: Unemployment ; Economics: International Financial Organisations ; Economics: Demand and Supply
+2027-02-17 | Geometry 7/7 | Practice | Physics: Electricity 1/3 ; Physics: Electricity 2/3 ; Physics: Electricity 3/3
+2027-02-18 | Mensuration 2D 1/3 | Practice | Chemistry: Chemical Bonding 2/2 ; Chemistry: Acids Bases Salts 1/3 ; Chemistry: Acids Bases Salts 2/3
+2027-02-19 | Mensuration 2D 2/3 | Practice | Biology: Diversity 3/3 ; Biology: Health and Diseases ; Biology: Genetics
+2027-02-20 | Mensuration 2D 3/3 | Practice | Polity: Election System ; Polity: SC HC CAG AGI ; Polity: Emergency Provisions
+2027-02-21 | Mensuration 3D 1/2 | Practice | Geography: Drainage System ; Geography: Rivers of India ; Geography: Natural Vegetation
+2027-02-22 | Mensuration 3D 2/2 | Practice | History: Vijayanagar and Bahmanids ; History: Bhakti Movement ; History: Struggle for North India
+2027-02-23 | Trigonometry 1/6 | Practice | Economics: Elasticity ; Economics: Utility ; Economics: Market
+2027-02-24 | Trigonometry 2/6 | Practice | Physics: Magnetism 1/3 ; Physics: Magnetism 2/3 ; Physics: Magnetism 3/3
+2027-02-25 | Trigonometry 3/6 | Practice | Chemistry: Acids Bases Salts 3/3 ; Chemistry: Carbon Compounds 1/2 ; Chemistry: Carbon Compounds 2/2
+2027-02-26 | Trigonometry 4/6 | Practice | Biology: Misc 1/2 ; Biology: Misc 2/2 ; Polity: Panchayati Raj and Municipalities
+2027-02-27 | Trigonometry 5/6 | Practice | Geography: Soil ; Geography: Minerals Industry Population ; Geography: World Geography
+2027-02-28 | Trigonometry 6/6 | Practice | History: Age of Akbar ; History: Mughal Expansion ; History: Mughal Decline
+2027-03-01 | Height and Distance 1/2 | Practice | Physics: Light 1/3 ; Physics: Light 2/3 ; Physics: Light 3/3
+2027-03-02 | Height and Distance 2/2 | Practice | Chemistry: Chemistry in Human Life ; Chemistry: Elements and Uses ; Chemistry: Fuel Gas Laws Radioactivity
+2027-03-03 | Statistics and DI 1/2 | Practice | Polity: Important Judgements ; Polity: IPC CrPC and Bodies ; Polity: Misc 1/2
+2027-03-04 | Statistics and DI 2/2 | Practice | History: Rise of Marathas ; History: 18th Century States ; History: European Conquest 1/2
+2027-03-05 | Practice | Practice | Physics: Heat and Thermodynamics 1/3 ; Physics: Heat and Thermodynamics 2/3 ; Physics: Heat and Thermodynamics 3/3
+2027-03-06 | Practice | Practice | Chemistry: Concentration Terms 1/4 ; Chemistry: Concentration Terms 2/4 ; Chemistry: Concentration Terms 3/4
+2027-03-07 | Practice | Practice | Polity: Misc 2/2 ; History: European Conquest 2/2 ; History: British Policy 1757-1857
+2027-03-08 | Practice | Practice | Physics: Hydrodynamics 1/3 ; Physics: Hydrodynamics 2/3 ; Physics: Hydrodynamics 3/3
+2027-03-09 | Practice | Practice | Chemistry: Concentration Terms 4/4 ; Chemistry: Misc ; History: British Administration
+2027-03-10 | Practice | Practice | Physics: Misc ; History: Indian Renaissance ; History: Revolt of 1857
+2027-03-11 | Practice | Practice | History: Administrative Changes ; History: Social Reforms ; History: Economic Impact of British Rule
+2027-03-12 | Practice | Practice | History: Early Nationalism ; History: Nationalist Movement 1905-18 ; History: Swaraj 1919-27
+2027-03-13 | Practice | Practice | History: Swaraj 1927-40 ; History: World History 1/2 ; History: World History 2/2
+      `.trim();
+
+      const FIRST_SYLLABUS_DATE = '2027-01-02';
+      const LAST_SYLLABUS_DATE = '2027-03-13';
+      const STORAGE_KEY = 'office21_data_v1';
+      const CLOUD_STORAGE_KEY = 'office21_cloud_v1';
+
+      function parseSchedule(raw) {
+        const byDate = {};
+        const allTasks = [];
+        const taskMap = {};
+
+        for (const line of raw.split('\n')) {
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+          const parts = trimmed.split('|').map(s => s.trim());
+          const date = parts[0];
+          const maths = parts[1];
+          const english = parts[2];
+          const gks = parts[3].split(';').map(s => s.trim());
+
+          const dayTasks = [
+            { id: `${date}:maths`, date, subject: 'Maths', category: 'Maths', label: 'Maths', title: maths },
+            { id: `${date}:english`, date, subject: 'English', category: 'English', label: 'English', title: english },
+            { id: `${date}:gk1`, date, subject: 'GK', category: 'GK', label: 'GK 1', title: gks[0] },
+            { id: `${date}:gk2`, date, subject: 'GK', category: 'GK', label: 'GK 2', title: gks[1] },
+            { id: `${date}:gk3`, date, subject: 'GK', category: 'GK', label: 'GK 3', title: gks[2] },
+          ];
+
+          byDate[date] = dayTasks;
+          for (const t of dayTasks) {
+            allTasks.push(t);
+            taskMap[t.id] = t;
+          }
+        }
+        return { byDate, allTasks, taskMap };
+      }
+
+      const SCHEDULE = parseSchedule(RAW_TASK_DATA);
+
+      function getPracticeTaskForDate(date) {
+        return {
+          id: `${date}:practice`,
+          date,
+          subject: 'Practice',
+          category: 'Practice',
+          label: 'Practice',
+          title: 'Practice',
+        };
+      }
+
+      function getTaskById(id) {
+        if (SCHEDULE.taskMap[id]) return SCHEDULE.taskMap[id];
+        const m = id.match(/^(\d{4}-\d{2}-\d{2}):practice$/);
+        if (m) return getPracticeTaskForDate(m[1]);
+        return null;
+      }
+
+      /* =====================================================================
+         2. DATE & STUDY-DAY HELPERS (4:00 AM Local Time Cutoff)
+      ===================================================================== */
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function formatYMD(d) {
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function parseYMD(ymd) {
+        const [y, m, d] = ymd.split('-').map(Number);
+        return new Date(y, m - 1, d, 0, 0, 0, 0);
+      }
+
+      function getStudyDate(dateObj = new Date()) {
+        const d = new Date(dateObj.getTime());
+        if (d.getHours() < 4) d.setDate(d.getDate() - 1);
+        return formatYMD(d);
+      }
+
+      function getStudyDayBounds(studyDateYMD) {
+        const base = parseYMD(studyDateYMD);
+        const start = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 4, 0, 0, 0).getTime();
+        const end = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1, 4, 0, 0, 0).getTime();
+        return { start, end };
+      }
+
+      function formatLongDate(ymd) {
+        return parseYMD(ymd).toLocaleDateString(undefined, {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        });
+      }
+
+      function formatShortDate(ymd) {
+        return parseYMD(ymd).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      }
+
+      function formatMediumDate(ymd) {
+        return parseYMD(ymd).toLocaleDateString(undefined, {
+          month: 'short', day: 'numeric', year: 'numeric',
+        });
+      }
+
+      function formatTime(ms) {
+        return new Date(ms).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      }
+
+      function formatDateTime(ms) {
+        return new Date(ms).toLocaleString(undefined, {
+          month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit',
+        });
+      }
+
+      function formatHMS(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+      }
+
+      function formatDurationReadable(ms) {
+        const totalMin = Math.max(0, Math.floor(ms / 60000));
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        if (totalMin === 0 && ms > 0) return `${Math.max(1, Math.floor(ms / 1000))}s`;
+        if (h === 0) return `${m}m`;
+        return `${h}h ${m}m`;
+      }
+
+      function toDatetimeLocalValue(ms) {
+        const d = new Date(ms);
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      }
+
+      /* =====================================================================
+         3. LOCAL STATE + SUPABASE CONFIG
+      ===================================================================== */
+      function normalizeSupabaseUrl(raw) {
+        let u = (raw || '').trim().replace(/\/+$/, '');
+        if (!u) return '';
+        const dashMatch = u.match(/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i);
+        if (dashMatch) {
+          return `https://${dashMatch[1]}.supabase.co`;
+        }
+        if (!/^https?:\/\//i.test(u)) {
+          u = 'https://' + u;
+        }
+        return u.replace(/\/rest\/v1.*$/i, '');
+      }
+
+      function defaultState() {
+        return {
+          version: 1,
+          updatedAt: 0,
+          theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+          sessions: [],
+          activeSession: null,
+          completions: {},
+        };
+      }
+
+      function normalizeState(parsed) {
+        const def = defaultState();
+        if (!parsed || typeof parsed !== 'object') return def;
+        return {
+          version: 1,
+          updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
+          theme: parsed.theme === 'dark' ? 'dark' : 'light',
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          activeSession: parsed.activeSession && typeof parsed.activeSession.startTime === 'number'
+            ? parsed.activeSession
+            : null,
+          completions: parsed.completions && typeof parsed.completions === 'object' ? parsed.completions : {},
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          return normalizeState(JSON.parse(raw));
+        } catch {
+          return defaultState();
+        }
+      }
+
+      function hasMeaningfulData(s) {
+        return (s.sessions && s.sessions.length > 0)
+          || Boolean(s.activeSession)
+          || (s.completions && Object.keys(s.completions).length > 0);
+      }
+
+      function loadCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            url: normalizeSupabaseUrl(parsed.url || DEFAULT_CLOUD_URL || ''),
+            anonKey: (parsed.anonKey || DEFAULT_CLOUD_ANON_KEY || '').trim(),
+            syncKey: (parsed.syncKey || '').trim(),
+          };
+        } catch {
+          return {
+            url: normalizeSupabaseUrl(DEFAULT_CLOUD_URL),
+            anonKey: DEFAULT_CLOUD_ANON_KEY.trim(),
+            syncKey: '',
+          };
+        }
+      }
+
+      let state = loadState();
+      let cloudConfig = loadCloudConfig();
+      let syncDebounceTimer = null;
+      let syncStatus = { mode: 'local', text: 'Local' };
+
+      function isCloudConfigured() {
+        return Boolean(cloudConfig.url && cloudConfig.anonKey && cloudConfig.syncKey && cloudConfig.syncKey.length >= 6);
+      }
+
+      function saveCloudConfig(cfg) {
+        cloudConfig = {
+          url: normalizeSupabaseUrl(cfg.url),
+          anonKey: cfg.anonKey.trim(),
+          syncKey: cfg.syncKey.trim(),
+        };
+        localStorage.setItem(CLOUD_STORAGE_KEY, JSON.stringify(cloudConfig));
+        updateCloudUI();
+      }
+
+      function saveState({ push = true, immediatePush = false } = {}) {
+        state.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (push && isCloudConfigured()) {
+          if (immediatePush) {
+            clearTimeout(syncDebounceTimer);
+            pushToCloud(true);
+          } else {
+            scheduleCloudPush();
+          }
+        }
+      }
+
+      function uid() {
+        return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function splitAndPushSession(startTime, endTime) {
+        if (endTime < startTime) return;
+        let cursor = startTime;
+        while (cursor <= endTime) {
+          const sDate = getStudyDate(new Date(cursor));
+          const { end: dayEnd } = getStudyDayBounds(sDate);
+          const segEnd = Math.min(endTime, dayEnd);
+          state.sessions.push({
+            id: uid(),
+            studyDate: sDate,
+            startTime: cursor,
+            endTime: segEnd,
+          });
+          if (segEnd >= endTime) break;
+          cursor = segEnd;
+        }
+      }
+
+      /* =====================================================================
+         4. DOM REFERENCES
+      ===================================================================== */
+      const el = {
+        greetingScreen: document.getElementById('greeting-screen'),
+        dashboard: document.getElementById('dashboard'),
+        helloSvg: document.getElementById('hello-svg'),
+        greetingDate: document.getElementById('greeting-date'),
+        greetingSubnote: document.getElementById('greeting-subnote'),
+        loginBtn: document.getElementById('login-btn'),
+        logoutBtn: document.getElementById('logout-btn'),
+        dashStudyDate: document.getElementById('dash-study-date'),
+        timerToday: document.getElementById('timer-today'),
+        timerSession: document.getElementById('timer-session'),
+        resetTodayTimerBtn: document.getElementById('reset-today-timer-btn'),
+        pendingCard: document.getElementById('pending-card'),
+        pendingCount: document.getElementById('pending-count'),
+        pendingList: document.getElementById('pending-list'),
+        todayCount: document.getElementById('today-count'),
+        todayList: document.getElementById('today-list'),
+        overallSummaryBadge: document.getElementById('overall-summary-badge'),
+        progOverallText: document.getElementById('prog-overall-text'),
+        progOverallBar: document.getElementById('prog-overall-bar'),
+        progMathsText: document.getElementById('prog-maths-text'),
+        progMathsBar: document.getElementById('prog-maths-bar'),
+        progEnglishText: document.getElementById('prog-english-text'),
+        progEnglishBar: document.getElementById('prog-english-bar'),
+        progGkText: document.getElementById('prog-gk-text'),
+        progGkBar: document.getElementById('prog-gk-bar'),
+        recordDaysCount: document.getElementById('record-days-count'),
+        recordTbody: document.getElementById('record-tbody'),
+        recordEmpty: document.getElementById('record-empty'),
+        exportBtn: document.getElementById('export-btn'),
+        importBtn: document.getElementById('import-btn'),
+        importFile: document.getElementById('import-file'),
+        backupNote: document.getElementById('backup-note'),
+        openCloudBtn: document.getElementById('open-cloud-btn'),
+        syncNowBtn: document.getElementById('sync-now-btn'),
+        cloudBtns: [
+          document.getElementById('cloud-btn-greeting'),
+          document.getElementById('cloud-btn-dash'),
+        ],
+        installBtns: [
+          document.getElementById('install-btn-greeting'),
+          document.getElementById('install-btn-dash'),
+        ],
+        themeToggles: [
+          document.getElementById('theme-toggle-greeting'),
+          document.getElementById('theme-toggle-dash'),
+        ],
+        forgotModal: document.getElementById('forgot-modal'),
+        forgotSessionInfo: document.getElementById('forgot-session-info'),
+        forgotLogoutInput: document.getElementById('forgot-logout-input'),
+        forgotError: document.getElementById('forgot-error'),
+        forgotSaveBtn: document.getElementById('forgot-save-btn'),
+        cloudModal: document.getElementById('cloud-modal'),
+        cloudUrl: document.getElementById('cloud-url'),
+        cloudKey: document.getElementById('cloud-key'),
+        cloudSyncKey: document.getElementById('cloud-sync-key'),
+        cloudError: document.getElementById('cloud-error'),
+        cloudConflictBox: document.getElementById('cloud-conflict-box'),
+        cloudUseRemote: document.getElementById('cloud-use-remote'),
+        cloudUseLocal: document.getElementById('cloud-use-local'),
+        cloudDisconnectBtn: document.getElementById('cloud-disconnect-btn'),
+        cloudCancelBtn: document.getElementById('cloud-cancel-btn'),
+        cloudSaveBtn: document.getElementById('cloud-save-btn'),
+        toast: document.getElementById('toast'),
+        toastMsg: document.getElementById('toast-msg'),
+        toastUndo: document.getElementById('toast-undo'),
+      };
+
+      /* =====================================================================
+         5. SUPABASE CLOUD SYNC (RPC via REST)
+      ===================================================================== */
+      function setSyncStatus(mode, text) {
+        syncStatus = { mode, text };
+        updateCloudUI();
+      }
+
+      function updateCloudUI() {
+        const configured = isCloudConfigured();
+        if (!configured) {
+          syncStatus = { mode: 'local', text: 'Local' };
+        }
+        el.cloudBtns.forEach(btn => {
+          const dot = btn.querySelector('.cloud-dot');
+          const lbl = btn.querySelector('.cloud-label');
+          dot.className = `cloud-dot ${syncStatus.mode === 'local' ? '' : syncStatus.mode}`;
+          lbl.textContent = syncStatus.text;
+        });
+
+        if (configured) {
+          el.syncNowBtn.classList.remove('hidden');
+          el.backupNote.textContent = `Supabase cloud sync enabled (${syncStatus.text}). Also backed up locally.`;
+        } else {
+          el.syncNowBtn.classList.add('hidden');
+          el.backupNote.textContent = 'Saved locally in your browser. Connect Supabase to sync across laptop & phone forever.';
+        }
+      }
+
+      async function supabaseRpc(fnName, body, cfg = cloudConfig, keepalive = false) {
+        const baseUrl = normalizeSupabaseUrl(cfg.url);
+        const headers = {
+          apikey: cfg.anonKey,
+          'Content-Type': 'application/json',
+        };
+        if (cfg.anonKey && cfg.anonKey.startsWith('eyJ')) {
+          headers.Authorization = `Bearer ${cfg.anonKey}`;
+        }
+
+        const res = await fetch(`${baseUrl}/rest/v1/rpc/${fnName}`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(body),
+          keepalive,
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || `HTTP ${res.status}`);
+        }
+        return res.json();
+      }
+
+      async function pullFromCloud(cfg = cloudConfig) {
+        return supabaseRpc('pull_office_state', { p_key: cfg.syncKey }, cfg, false);
+      }
+
+      async function pushToCloud(keepalive = false, cfg = cloudConfig) {
+        if (!cfg.url || !cfg.anonKey || !cfg.syncKey) return;
+        setSyncStatus('syncing', 'Syncing...');
+        try {
+          await supabaseRpc('push_office_state', { p_key: cfg.syncKey, p_data: state }, cfg, keepalive);
+          setSyncStatus('synced', `Synced ${formatTime(Date.now())}`);
+        } catch {
+          setSyncStatus('error', navigator.onLine ? 'Sync error' : 'Offline');
+        }
+      }
+
+      function scheduleCloudPush() {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(() => pushToCloud(false), 1100);
+      }
+
+      async function syncOnStartupOrManual(showFeedback = false) {
+        if (!isCloudConfigured()) return;
+        setSyncStatus('syncing', 'Syncing...');
+        try {
+          const remote = await pullFromCloud();
+          if (remote && remote.data) {
+            const remoteState = normalizeState(remote.data);
+            const localIsEmpty = !hasMeaningfulData(state);
+            if (localIsEmpty || remoteState.updatedAt > state.updatedAt) {
+              state = remoteState;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              render();
+              setSyncStatus('synced', `Synced ${formatTime(Date.now())}`);
+              if (showFeedback) showToast('Downloaded latest cloud data.');
+              return;
+            }
+            if (state.updatedAt > remoteState.updatedAt && hasMeaningfulData(state)) {
+              await pushToCloud(false);
+              if (showFeedback) showToast('Uploaded local data to cloud.');
+              return;
+            }
+            setSyncStatus('synced', `Synced ${formatTime(Date.now())}`);
+            if (showFeedback) showToast('Already up to date.');
+          } else {
+            if (hasMeaningfulData(state)) {
+              await pushToCloud(false);
+            } else {
+              setSyncStatus('synced', 'Connected');
+            }
+            if (showFeedback) showToast('Synced with Supabase.');
+          }
+        } catch {
+          setSyncStatus('error', navigator.onLine ? 'Sync error' : 'Offline');
+          if (showFeedback) showToast('Could not reach Supabase.');
+        }
+      }
+
+      /* Cloud Modal Logic */
+      let pendingCloudCandidate = null;
+      let pendingRemoteState = null;
+
+      function openCloudModal() {
+        el.cloudUrl.value = cloudConfig.url || DEFAULT_CLOUD_URL || '';
+        el.cloudKey.value = cloudConfig.anonKey || DEFAULT_CLOUD_ANON_KEY || '';
+        el.cloudSyncKey.value = cloudConfig.syncKey || '';
+        el.cloudError.textContent = '';
+        el.cloudConflictBox.classList.add('hidden');
+        pendingCloudCandidate = null;
+        pendingRemoteState = null;
+
+        el.cloudDisconnectBtn.classList.toggle('hidden', !isCloudConfigured());
+        el.cloudModal.classList.remove('hidden');
+      }
+
+      el.cloudBtns.forEach(b => b.addEventListener('click', openCloudModal));
+      el.openCloudBtn.addEventListener('click', openCloudModal);
+      el.syncNowBtn.addEventListener('click', () => syncOnStartupOrManual(true));
+      el.cloudCancelBtn.addEventListener('click', () => el.cloudModal.classList.add('hidden'));
+
+      el.cloudDisconnectBtn.addEventListener('click', () => {
+        localStorage.removeItem(CLOUD_STORAGE_KEY);
+        cloudConfig = loadCloudConfig();
+        updateCloudUI();
+        el.cloudModal.classList.add('hidden');
+        showToast('Cloud sync disconnected. Local data kept.');
+      });
+
+      el.cloudSaveBtn.addEventListener('click', async () => {
+        const candidate = {
+          url: normalizeSupabaseUrl(el.cloudUrl.value),
+          anonKey: el.cloudKey.value.trim(),
+          syncKey: el.cloudSyncKey.value.trim(),
+        };
+        if (!candidate.url || !candidate.url.includes('.supabase.co')) {
+          el.cloudError.textContent = 'Enter a valid Supabase Project URL (e.g. https://xxxx.supabase.co).';
+          return;
+        }
+        if (!candidate.anonKey) {
+          el.cloudError.textContent = 'Enter your Supabase Publishable or Anon Key.';
+          return;
+        }
+        if (candidate.syncKey.length < 6) {
+          el.cloudError.textContent = 'Sync passphrase must be at least 6 characters.';
+          return;
+        }
+
+        el.cloudUrl.value = candidate.url;
+        el.cloudError.textContent = '';
+        el.cloudSaveBtn.textContent = 'Connecting...';
+        el.cloudSaveBtn.disabled = true;
+
+        try {
+          const remote = await pullFromCloud(candidate);
+          if (remote && remote.data) {
+            const remoteState = normalizeState(remote.data);
+            if (hasMeaningfulData(state) && hasMeaningfulData(remoteState)) {
+              pendingCloudCandidate = candidate;
+              pendingRemoteState = remoteState;
+              el.cloudConflictBox.classList.remove('hidden');
+              return;
+            }
+            saveCloudConfig(candidate);
+            if (hasMeaningfulData(remoteState)) {
+              state = remoteState;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              render();
+            } else if (hasMeaningfulData(state)) {
+              await pushToCloud(false, candidate);
+            }
+          } else {
+            saveCloudConfig(candidate);
+            if (hasMeaningfulData(state)) {
+              await pushToCloud(false, candidate);
+            } else {
+              setSyncStatus('synced', 'Connected');
+            }
+          }
+          el.cloudModal.classList.add('hidden');
+          showToast('Supabase cloud sync connected.');
+        } catch (err) {
+          el.cloudError.textContent = `Connection failed: ${err.message}`;
+        } finally {
+          el.cloudSaveBtn.textContent = 'Connect & Sync';
+          el.cloudSaveBtn.disabled = false;
+        }
+      });
+
+      el.cloudUseRemote.addEventListener('click', () => {
+        if (!pendingCloudCandidate || !pendingRemoteState) return;
+        saveCloudConfig(pendingCloudCandidate);
+        state = pendingRemoteState;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setSyncStatus('synced', `Synced ${formatTime(Date.now())}`);
+        el.cloudModal.classList.add('hidden');
+        render();
+        showToast('Cloud data loaded.');
+      });
+
+      el.cloudUseLocal.addEventListener('click', async () => {
+        if (!pendingCloudCandidate) return;
+        saveCloudConfig(pendingCloudCandidate);
+        el.cloudModal.classList.add('hidden');
+        await pushToCloud(false, pendingCloudCandidate);
+        showToast('Local data uploaded to cloud.');
+      });
+
+      /* =====================================================================
+         6. THEME & GREETING ANIMATION
+      ===================================================================== */
+      const SUN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+      const MOON_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const iconHtml = state.theme === 'dark' ? SUN_SVG : MOON_SVG;
+        document.querySelectorAll('.theme-icon').forEach(node => { node.innerHTML = iconHtml; });
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      }
+
+      el.themeToggles.forEach(btn => btn.addEventListener('click', toggleTheme));
+
+      function playHelloAnimation() {
+        el.helloSvg.classList.remove('animate-draw');
+        const startDraw = () => {
+          void el.helloSvg.offsetWidth;
+          el.helloSvg.classList.add('animate-draw');
+        };
+        if (document.fonts && document.fonts.ready) {
+          Promise.race([document.fonts.ready, new Promise(res => setTimeout(res, 700))]).then(startDraw);
+        } else {
+          startDraw();
+        }
+      }
+
+      /* =====================================================================
+         7. TOAST WITH UNDO
+      ===================================================================== */
+      let toastTimer = null;
+      let undoCallback = null;
+
+      function showToast(message, onUndo = null) {
+        clearTimeout(toastTimer);
+        el.toastMsg.textContent = message;
+        undoCallback = onUndo;
+        el.toastUndo.classList.toggle('hidden', !onUndo);
+        el.toast.classList.add('show');
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('show');
+          undoCallback = null;
+        }, 4000);
+      }
+
+      el.toastUndo.addEventListener('click', () => {
+        if (undoCallback) {
+          const fn = undoCallback;
+          undoCallback = null;
+          el.toast.classList.remove('show');
+          fn();
+        }
+      });
+
+      /* =====================================================================
+         8. FORGOT LOGOUT DETECTION & MODAL
+      ===================================================================== */
+      function needsForgotLogoutPrompt(now = new Date()) {
+        if (!state.activeSession) return false;
+        return state.activeSession.studyDate !== getStudyDate(now);
+      }
+
+      function openForgotModal() {
+        const s = state.activeSession;
+        if (!s) return;
+        const nowMs = Date.now();
+        const { end: studyDayEnd } = getStudyDayBounds(s.studyDate);
+
+        el.forgotSessionInfo.innerHTML =
+          `<strong>Started:</strong> ${formatDateTime(s.startTime)}<br>` +
+          `<strong>Study day:</strong> ${formatLongDate(s.studyDate)}`;
+
+        const suggestedMs = Math.min(nowMs, Math.min(s.startTime + 2 * 3600 * 1000, studyDayEnd - 60000));
+        el.forgotLogoutInput.min = toDatetimeLocalValue(s.startTime);
+        el.forgotLogoutInput.max = toDatetimeLocalValue(nowMs);
+        el.forgotLogoutInput.value = toDatetimeLocalValue(Math.max(s.startTime, suggestedMs));
+        el.forgotError.textContent = '';
+
+        el.forgotModal.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = state.activeSession;
+          if (!s) return;
+          const nowMs = Date.now();
+          const { end: studyDayEnd } = getStudyDayBounds(s.studyDate);
+          const preset = btn.dataset.preset;
+          let target = s.startTime;
+          if (preset === '1h') target = s.startTime + 3600 * 1000;
+          if (preset === '2h') target = s.startTime + 2 * 3600 * 1000;
+          if (preset === '3h') target = s.startTime + 3 * 3600 * 1000;
+          if (preset === 'eod') target = studyDayEnd - 60 * 1000;
+          target = Math.max(s.startTime, Math.min(nowMs, target));
+          el.forgotLogoutInput.value = toDatetimeLocalValue(target);
+          el.forgotError.textContent = '';
+        });
+      });
+
+      el.forgotSaveBtn.addEventListener('click', () => {
+        const s = state.activeSession;
+        if (!s) {
+          el.forgotModal.classList.add('hidden');
+          return;
+        }
+        const val = el.forgotLogoutInput.value;
+        if (!val) {
+          el.forgotError.textContent = 'Please select a logout date and time.';
+          return;
+        }
+        const logoutMs = new Date(val).getTime();
+        const nowMs = Date.now();
+        if (Number.isNaN(logoutMs)) {
+          el.forgotError.textContent = 'Invalid date/time.';
+          return;
+        }
+        if (logoutMs < s.startTime) {
+          el.forgotError.textContent = 'Logout time cannot be earlier than login time.';
+          return;
+        }
+        if (logoutMs > nowMs + 60000) {
+          el.forgotError.textContent = 'Logout time cannot be in the future.';
+          return;
+        }
+
+        splitAndPushSession(s.startTime, Math.min(logoutMs, nowMs));
+        state.activeSession = null;
+        saveState({ immediatePush: true });
+        el.forgotModal.classList.add('hidden');
+        showToast('Previous session saved.');
+        render();
+      });
+
+      /* =====================================================================
+         9. LOGIN / LOGOUT, RESET TODAY'S TIMER & LIVE TIMER
+      ===================================================================== */
+      function handleLogin() {
+        const now = new Date();
+        if (state.activeSession) {
+          if (needsForgotLogoutPrompt(now)) {
+            openForgotModal();
+            return;
+          }
+          render();
+          return;
+        }
+        state.activeSession = {
+          id: uid(),
+          studyDate: getStudyDate(now),
+          startTime: now.getTime(),
+        };
+        saveState({ immediatePush: true });
+        render();
+      }
+
+      function handleLogout() {
+        if (!state.activeSession) return;
+        const nowMs = Date.now();
+        splitAndPushSession(state.activeSession.startTime, nowMs);
+        state.activeSession = null;
+        saveState({ immediatePush: true });
+        render();
+        playHelloAnimation();
+      }
+
+      function handleResetTodayTimer() {
+        const now = new Date();
+        const studyDate = getStudyDate(now);
+        const ok = confirm(
+          "Reset today's study timer to 00:00:00?\n\nThis clears today's logged time and restarts your current session from 00:00:00. Your tasks and earlier days won't be changed."
+        );
+        if (!ok) return;
+
+        state.sessions = state.sessions.filter(sess => sess.studyDate !== studyDate);
+        if (state.activeSession) {
+          state.activeSession = {
+            id: uid(),
+            studyDate,
+            startTime: now.getTime(),
+          };
+        }
+        saveState({ immediatePush: true });
+        renderDashboard();
+        showToast("Today's timer reset to 00:00:00.");
+      }
+
+      el.loginBtn.addEventListener('click', handleLogin);
+      el.logoutBtn.addEventListener('click', handleLogout);
+      el.resetTodayTimerBtn.addEventListener('click', handleResetTodayTimer);
+
+      function getStudyDayElapsedMs(studyDate, nowMs = Date.now()) {
+        let total = 0;
+        for (const sess of state.sessions) {
+          if (sess.studyDate === studyDate) {
+            total += Math.max(0, sess.endTime - sess.startTime);
+          }
+        }
+        if (state.activeSession && state.activeSession.studyDate === studyDate) {
+          total += Math.max(0, nowMs - state.activeSession.startTime);
+        }
+        return total;
+      }
+
+      function tickTimer() {
+        const now = new Date();
+        const nowMs = now.getTime();
+        const currentStudyDate = getStudyDate(now);
+
+        if (state.activeSession) {
+          if (state.activeSession.studyDate !== currentStudyDate) {
+            const oldStudyDate = state.activeSession.studyDate;
+            const { end: boundaryMs } = getStudyDayBounds(oldStudyDate);
+            if (nowMs >= boundaryMs) {
+              splitAndPushSession(state.activeSession.startTime, boundaryMs);
+              state.activeSession = {
+                id: uid(),
+                studyDate: currentStudyDate,
+                startTime: boundaryMs,
+              };
+              saveState({ immediatePush: true });
+              renderDashboard();
+              return;
+            }
+          }
+
+          const todayMs = getStudyDayElapsedMs(currentStudyDate, nowMs);
+          const sessionMs = Math.max(0, nowMs - state.activeSession.startTime);
+          el.timerToday.textContent = formatHMS(todayMs);
+          el.timerSession.textContent = `Session ${formatHMS(sessionMs)}`;
+        } else {
+          renderGreeting();
+        }
+      }
+
+      /* =====================================================================
+         10. TASKS, COMPLETION & CARRY-OVER
+      ===================================================================== */
+      function toggleTask(taskId, isFromPending = false) {
+        const currentStudyDate = getStudyDate(new Date());
+        if (state.completions[taskId]) {
+          delete state.completions[taskId];
+          saveState();
+          renderDashboard();
+        } else {
+          state.completions[taskId] = {
+            completedDate: currentStudyDate,
+            completedAt: Date.now(),
+          };
+          saveState();
+          renderDashboard();
+
+          if (isFromPending) {
+            const t = getTaskById(taskId);
+            showToast(`Completed: ${t ? t.title : 'Pending task'}`, () => {
+              delete state.completions[taskId];
+              saveState();
+              renderDashboard();
+            });
+          }
+        }
+      }
+
+      function getTagClass(subject) {
+        if (subject === 'Maths') return 'tag-maths';
+        if (subject === 'English') return 'tag-english';
+        if (subject === 'GK') return 'tag-gk';
+        return 'tag-practice';
+      }
+
+      function createTaskElement(task, { showDateBadge = false, isPending = false } = {}) {
+        const isDone = Boolean(state.completions[task.id]);
+        const label = document.createElement('label');
+        label.className = `task-item${isDone ? ' completed' : ''}`;
+
+        const checkboxWrap = document.createElement('span');
+        checkboxWrap.className = 'task-checkbox';
+
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = isDone;
+        input.addEventListener('change', () => toggleTask(task.id, isPending));
+
+        const checkmark = document.createElement('span');
+        checkmark.className = 'checkmark';
+        checkmark.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>`;
+
+        checkboxWrap.appendChild(input);
+        checkboxWrap.appendChild(checkmark);
+
+        const body = document.createElement('div');
+        body.className = 'task-body';
+
+        const top = document.createElement('div');
+        top.className = 'task-top';
+
+        const subjectBadge = document.createElement('span');
+        subjectBadge.className = `subject-tag ${getTagClass(task.subject)}`;
+        subjectBadge.textContent = task.label;
+        top.appendChild(subjectBadge);
+
+        if (showDateBadge) {
+          const dateBadge = document.createElement('span');
+          dateBadge.className = 'date-tag';
+          dateBadge.textContent = formatShortDate(task.date);
+          top.appendChild(dateBadge);
+        }
+
+        const title = document.createElement('div');
+        title.className = 'task-title';
+        title.textContent = task.title;
+
+        body.appendChild(top);
+        body.appendChild(title);
+
+        if (task.title === 'Practice') {
+          const hint = document.createElement('div');
+          hint.className = 'task-hint';
+          hint.textContent = 'DPPs & previous year questions';
+          body.appendChild(hint);
+        }
+
+        label.appendChild(checkboxWrap);
+        label.appendChild(body);
+        return label;
+      }
+
+      function getTodayTasks(studyDate) {
+        if (studyDate < FIRST_SYLLABUS_DATE) return [];
+        if (studyDate > LAST_SYLLABUS_DATE) return [getPracticeTaskForDate(studyDate)];
+        return SCHEDULE.byDate[studyDate] || [];
+      }
+
+      function getPendingTasks(studyDate) {
+        const pending = [];
+        for (const t of SCHEDULE.allTasks) {
+          if (t.date < studyDate && !state.completions[t.id]) pending.push(t);
+        }
+        return pending;
+      }
+
+      /* =====================================================================
+         11. RENDERING
+      ===================================================================== */
+      function renderGreeting() {
+        const now = new Date();
+        const studyDate = getStudyDate(now);
+        el.greetingDate.textContent = formatLongDate(studyDate);
+
+        const notes = [];
+        if (now.getHours() < 4) {
+          notes.push('Late-night hours · study day switches at 4:00 AM');
+        }
+        const earlierTodayMs = getStudyDayElapsedMs(studyDate, now.getTime());
+        if (earlierTodayMs > 0) {
+          notes.push(`Studied ${formatDurationReadable(earlierTodayMs)} earlier today`);
+        }
+
+        if (notes.length > 0) {
+          el.greetingSubnote.textContent = notes.join(' · ');
+          el.greetingSubnote.classList.remove('hidden');
+        } else {
+          el.greetingSubnote.classList.add('hidden');
+        }
+      }
+
+      function renderTasks(studyDate) {
+        const pending = getPendingTasks(studyDate);
+        el.pendingList.innerHTML = '';
+        if (pending.length > 0) {
+          el.pendingCard.classList.remove('hidden');
+          el.pendingCount.textContent = `${pending.length} pending`;
+          for (const task of pending) {
+            el.pendingList.appendChild(createTaskElement(task, { showDateBadge: true, isPending: true }));
+          }
+        } else {
+          el.pendingCard.classList.add('hidden');
+        }
+
+        const todayTasks = getTodayTasks(studyDate);
+        el.todayList.innerHTML = '';
+        if (todayTasks.length === 0) {
+          el.todayCount.textContent = '0 / 0';
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = `Schedule begins on ${formatMediumDate(FIRST_SYLLABUS_DATE)}.`;
+          el.todayList.appendChild(empty);
+        } else {
+          let doneCount = 0;
+          for (const task of todayTasks) {
+            if (state.completions[task.id]) doneCount++;
+            el.todayList.appendChild(createTaskElement(task, { showDateBadge: false, isPending: false }));
+          }
+          el.todayCount.textContent = `${doneCount} / ${todayTasks.length}`;
+        }
+      }
+
+      function renderProgress() {
+        let mathsTotal = 0, mathsDone = 0;
+        let englishTotal = 0, englishDone = 0;
+        let gkTotal = 0, gkDone = 0;
+
+        for (const t of SCHEDULE.allTasks) {
+          const isDone = Boolean(state.completions[t.id]);
+          if (t.subject === 'Maths') { mathsTotal++; if (isDone) mathsDone++; }
+          else if (t.subject === 'English') { englishTotal++; if (isDone) englishDone++; }
+          else if (t.subject === 'GK') { gkTotal++; if (isDone) gkDone++; }
+        }
+
+        const totalAll = mathsTotal + englishTotal + gkTotal;
+        const doneAll = mathsDone + englishDone + gkDone;
+        const pct = (done, total) => (total === 0 ? 0 : Math.round((done / total) * 100));
+
+        const pAll = pct(doneAll, totalAll);
+        const pMaths = pct(mathsDone, mathsTotal);
+        const pEng = pct(englishDone, englishTotal);
+        const pGk = pct(gkDone, gkTotal);
+
+        el.overallSummaryBadge.textContent = `${pAll}%`;
+        el.progOverallText.textContent = `${doneAll} / ${totalAll} (${pAll}%)`;
+        el.progOverallBar.style.width = `${pAll}%`;
+
+        el.progMathsText.textContent = `${mathsDone} / ${mathsTotal} (${pMaths}%)`;
+        el.progMathsBar.style.width = `${pMaths}%`;
+
+        el.progEnglishText.textContent = `${englishDone} / ${englishTotal} (${pEng}%)`;
+        el.progEnglishBar.style.width = `${pEng}%`;
+
+        el.progGkText.textContent = `${gkDone} / ${gkTotal} (${pGk}%)`;
+        el.progGkBar.style.width = `${pGk}%`;
+      }
+
+      function renderDailyRecord() {
+        const dayMap = new Map();
+        function ensureDay(date) {
+          if (!dayMap.has(date)) {
+            dayMap.set(date, {
+              date, firstLogin: null, lastLogout: null, isActive: false, totalMs: 0, completedTasks: [],
+            });
+          }
+          return dayMap.get(date);
+        }
+
+        for (const sess of state.sessions) {
+          const rec = ensureDay(sess.studyDate);
+          if (rec.firstLogin === null || sess.startTime < rec.firstLogin) rec.firstLogin = sess.startTime;
+          if (rec.lastLogout === null || sess.endTime > rec.lastLogout) rec.lastLogout = sess.endTime;
+          rec.totalMs += Math.max(0, sess.endTime - sess.startTime);
+        }
+
+        if (state.activeSession) {
+          const rec = ensureDay(state.activeSession.studyDate);
+          if (rec.firstLogin === null || state.activeSession.startTime < rec.firstLogin) {
+            rec.firstLogin = state.activeSession.startTime;
+          }
+          rec.isActive = true;
+          rec.totalMs += Math.max(0, Date.now() - state.activeSession.startTime);
+        }
+
+        for (const [taskId, comp] of Object.entries(state.completions)) {
+          if (!comp || !comp.completedDate) continue;
+          const task = getTaskById(taskId);
+          if (!task) continue;
+          ensureDay(comp.completedDate).completedTasks.push({ task, comp });
+        }
+
+        const rows = Array.from(dayMap.values()).sort((a, b) => b.date.localeCompare(a.date));
+        el.recordDaysCount.textContent = `${rows.length} ${rows.length === 1 ? 'day' : 'days'}`;
+        el.recordTbody.innerHTML = '';
+
+        if (rows.length === 0) {
+          el.recordEmpty.classList.remove('hidden');
+          return;
+        }
+        el.recordEmpty.classList.add('hidden');
+
+        for (const rec of rows) {
+          const tr = document.createElement('tr');
+
+          const tdDate = document.createElement('td');
+          tdDate.className = 'cell-nowrap';
+          tdDate.textContent = formatMediumDate(rec.date);
+          tr.appendChild(tdDate);
+
+          const tdIn = document.createElement('td');
+          tdIn.className = 'cell-nowrap';
+          tdIn.textContent = rec.firstLogin ? formatTime(rec.firstLogin) : '—';
+          tr.appendChild(tdIn);
+
+          const tdOut = document.createElement('td');
+          tdOut.className = 'cell-nowrap';
+          if (rec.isActive) {
+            tdOut.textContent = 'Active';
+            tdOut.style.color = 'var(--success)';
+            tdOut.style.fontWeight = '600';
+          } else {
+            tdOut.textContent = rec.lastLogout ? formatTime(rec.lastLogout) : '—';
+          }
+          tr.appendChild(tdOut);
+
+          const tdTime = document.createElement('td');
+          tdTime.className = 'cell-nowrap';
+          tdTime.textContent = rec.totalMs > 0 ? formatDurationReadable(rec.totalMs) : '0m';
+          tr.appendChild(tdTime);
+
+          const scheduledForDay = getTodayTasks(rec.date);
+          const scheduledTotal = scheduledForDay.length;
+          let ownCompleted = 0;
+          let carryOverCompleted = 0;
+
+          for (const item of rec.completedTasks) {
+            if (item.task.date === rec.date) ownCompleted++;
+            else carryOverCompleted++;
+          }
+
+          const tdCount = document.createElement('td');
+          tdCount.className = 'cell-nowrap';
+          if (scheduledTotal > 0) {
+            const pill = document.createElement('span');
+            pill.className = `count-pill${ownCompleted >= scheduledTotal ? ' all-done' : ''}`;
+            pill.textContent = `${ownCompleted}/${scheduledTotal}`;
+            tdCount.appendChild(pill);
+          } else {
+            const pill = document.createElement('span');
+            pill.className = 'count-pill';
+            pill.textContent = `${rec.completedTasks.length}`;
+            tdCount.appendChild(pill);
+          }
+          if (carryOverCompleted > 0) {
+            const extra = document.createElement('span');
+            extra.className = 'extra-pill';
+            extra.textContent = `+${carryOverCompleted} pending`;
+            tdCount.appendChild(extra);
+          }
+          tr.appendChild(tdCount);
+
+          const tdWhich = document.createElement('td');
+          if (rec.completedTasks.length === 0) {
+            tdWhich.textContent = '—';
+            tdWhich.style.color = 'var(--text-muted)';
+          } else {
+            const chips = document.createElement('div');
+            chips.className = 'completed-chips';
+            const sortedItems = [...rec.completedTasks].sort((a, b) => a.comp.completedAt - b.comp.completedAt);
+            for (const { task, comp } of sortedItems) {
+              const chip = document.createElement('span');
+              chip.className = 'completed-chip';
+              chip.title = `Completed on ${formatMediumDate(comp.completedDate)} at ${formatTime(comp.completedAt)}`;
+
+              const strong = document.createElement('strong');
+              strong.textContent = `${task.label}: `;
+              chip.appendChild(strong);
+              chip.appendChild(document.createTextNode(task.title));
+
+              if (task.date !== rec.date) {
+                const origin = document.createElement('span');
+                origin.className = 'chip-origin';
+                origin.textContent = `(${formatShortDate(task.date)})`;
+                chip.appendChild(origin);
+              }
+              chips.appendChild(chip);
+            }
+            tdWhich.appendChild(chips);
+          }
+          tr.appendChild(tdWhich);
+
+          el.recordTbody.appendChild(tr);
+        }
+      }
+
+      function renderDashboard() {
+        const now = new Date();
+        const studyDate = getStudyDate(now);
+        el.dashStudyDate.textContent = formatLongDate(studyDate);
+
+        renderTasks(studyDate);
+        renderProgress();
+        renderDailyRecord();
+        tickTimer();
+      }
+
+      function render() {
+        applyTheme();
+        updateCloudUI();
+        const now = new Date();
+
+        if (state.activeSession && needsForgotLogoutPrompt(now)) {
+          el.greetingScreen.classList.remove('hidden');
+          el.dashboard.classList.add('hidden');
+          renderGreeting();
+          openForgotModal();
+          return;
+        }
+
+        if (state.activeSession) {
+          el.greetingScreen.classList.add('hidden');
+          el.dashboard.classList.remove('hidden');
+          renderDashboard();
+        } else {
+          el.dashboard.classList.add('hidden');
+          el.greetingScreen.classList.remove('hidden');
+          renderGreeting();
+        }
+      }
+
+      /* =====================================================================
+         12. EXPORT & IMPORT BACKUP (JSON)
+      ===================================================================== */
+      el.exportBtn.addEventListener('click', () => {
+        const payload = {
+          app: '21 Office',
+          exportedAt: new Date().toISOString(),
+          data: state,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `21-office-backup-${getStudyDate(new Date())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported.');
+      });
+
+      el.importBtn.addEventListener('click', () => {
+        el.importFile.value = '';
+        el.importFile.click();
+      });
+
+      el.importFile.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const candidate = parsed && parsed.data ? parsed.data : parsed;
+
+          if (!candidate || !Array.isArray(candidate.sessions) || typeof candidate.completions !== 'object') {
+            showToast('Invalid backup file.');
+            return;
+          }
+          if (!confirm('Import this backup? Your current data will be replaced.')) return;
+
+          state = normalizeState(candidate);
+          saveState({ immediatePush: true });
+          render();
+          showToast('Backup imported successfully.');
+        } catch {
+          showToast('Could not read JSON backup.');
+        }
+      });
+
+      /* =====================================================================
+         13. PWA INSTALL PROMPT & SERVICE WORKER
+      ===================================================================== */
+      let deferredInstallPrompt = null;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        el.installBtns.forEach(b => b.classList.remove('hidden'));
+      });
+
+      el.installBtns.forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice.outcome === 'accepted') {
+            el.installBtns.forEach(b => b.classList.add('hidden'));
+          }
+          deferredInstallPrompt = null;
+        });
+      });
+
+      window.addEventListener('appinstalled', () => {
+        el.installBtns.forEach(b => b.classList.add('hidden'));
+        deferredInstallPrompt = null;
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      /* =====================================================================
+         14. CROSS-TAB SYNC, ONLINE RECOVERY & BOOTSTRAP
+      ===================================================================== */
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY) {
+          state = loadState();
+          render();
+        }
+        if (e.key === CLOUD_STORAGE_KEY) {
+          cloudConfig = loadCloudConfig();
+          updateCloudUI();
+        }
+      });
+
+      window.addEventListener('online', () => {
+        if (isCloudConfigured()) syncOnStartupOrManual(false);
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && isCloudConfigured()) {
+          pushToCloud(true);
+        }
+      });
+
+      render();
+      if (!state.activeSession) playHelloAnimation();
+      if (isCloudConfigured()) syncOnStartupOrManual(false);
+      setInterval(tickTimer, 1000);
+    })();
+  </script>
+</body>
+</html>
